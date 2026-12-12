@@ -8,7 +8,7 @@ applies-to: [all]
 # RULE 1: LL-G Integration Before Scripting
 
 ## PATTERN
-Every repo's CLAUDE.md includes a numbered RULE 1 that mandates checking the LL-G (Lessons Learned & Gotchas) knowledge base before writing any code. The rule specifies exact steps: fetch the master index, load relevant tech sub-indexes, and read all HIGH-severity entries.
+Every repo's CLAUDE.md includes a numbered RULE 1 that has the agent check the LL-G (Lessons Learned & Gotchas) knowledge base before writing any code, and says why: LL-G records failures specific to the org's stack that no model knows from training. The rule specifies exact steps: fetch the master index, load relevant tech sub-indexes, and read all HIGH-severity entries.
 
 ## WHY
 Without this rule, Claude Code repeats known failure patterns session after session. LL-G captures hard-won debugging knowledge -- silent failures, API quirks, framework gotchas -- that would otherwise be lost between conversations. RULE 1 ensures this knowledge is consulted every time.
@@ -16,7 +16,7 @@ Without this rule, Claude Code repeats known failure patterns session after sess
 ## EXAMPLE
 From tech-assistant (`CLAUDE.md`):
 ```markdown
-## RULE 1 -- Check LL-G Before Scripting (MANDATORY)
+## RULE 1 -- Check LL-G Before Scripting
 
 **At the start of any session involving scripting, API calls, or
 automation -- before writing a single line -- fetch the LL-G index
@@ -24,7 +24,7 @@ and load relevant entries.**
 
 Step 1: Fetch https://raw.githubusercontent.com/BoardPandas/LL-G/main/llms.txt
 Step 2: For each technology you will use, fetch its sub-index
-Step 3: Read ALL HIGH-severity entries for those technologies
+Step 3: Read all HIGH-severity entries for those technologies
 Step 4: Read any MEDIUM entry whose title matches your specific task
 
 Technologies currently in LL-G: PowerShell, Graph API, NinjaOne,
@@ -50,4 +50,6 @@ How to verify if a repo already follows this:
 ## NOTES
 - RULE 1 is present in: tech-assistant, 60k-mono, MCP, Janki, claude-code-bootstrap, and most active repos
 - The "Contributing back" clause is equally important -- it keeps LL-G growing
-- Plans MUST end with a "Lessons Learned / Gotchas" section that routes discoveries to LL-G
+- Plans end with a "Lessons Learned / Gotchas" section that routes discoveries to LL-G
+
+Write the rule in plain case. Capitalized boosters (MANDATORY, MUST, ALL) are an uncalibrated effort signal on current Claude models (Anthropic, "Unhobbling agent harnesses", 2026-12-08); salience comes from the mechanism (path-scoped rule, hooks, CI guard), not the wording.
