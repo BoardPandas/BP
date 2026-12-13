@@ -2,7 +2,7 @@
 name: agy-execute-plan
 effort: high
 model: opus
-description: Hand an existing Claude-written plan to the Antigravity CLI (agy) for autonomous end-to-end execution, independently verify the result via tests and git diff, fix anything AGY left incomplete or broke, and report blocked/partial/complete status. Use whenever the user asks AGY/Antigravity to execute, build, or knock out a plan, spec, or tasks/ file and verify it afterward (e.g. "have AGY run the plan", "kick off agy on tasks/x.md", "let Antigravity build this"). Do NOT use when Claude itself should implement the plan, only write/review a plan or diff, explain/install agy, or run a one-off query or cron setup.
+description: Hand an existing Claude-written plan to the Antigravity CLI (agy) for autonomous end-to-end execution, independently verify the result via tests and git diff, fix anything AGY left incomplete or broke, and report blocked/partial/complete status. Use whenever the user asks AGY/Antigravity to execute, build, or knock out a plan, spec, or tasks/ file and verify it afterward (e.g. "have AGY run the plan", "kick off agy on tasks/x.md", "let Antigravity build this"). Do not use when Claude itself should implement the plan, only write/review a plan or diff, explain/install agy, or run a one-off query or cron setup.
 user-invocable: true
 argument-hint: <path to plan file, or leave blank to pick from tasks/>
 allowed-tools:
@@ -35,7 +35,7 @@ When something genuinely blocks progress, halt and report immediately with full 
 
 Do all of these before invoking AGY. Any failure here is a blocker: stop and report.
 
-1. **Confirm AGY is available.** Check with `Get-Command agy` (PowerShell) or `command -v agy` (bash). Do NOT "test" it by running `agy models` or a bare prompt: those hang without an empty stdin (see fact 3). If it does not resolve, a freshly installed `agy` may just need PATH reloaded in this shell before you give up; on Windows PowerShell:
+1. **Confirm AGY is available.** Check with `Get-Command agy` (PowerShell) or `command -v agy` (bash). Do not "test" it by running `agy models` or a bare prompt: those hang without an empty stdin (see fact 3). If it does not resolve, a freshly installed `agy` may just need PATH reloaded in this shell before you give up; on Windows PowerShell:
    ```powershell
    $env:Path = [System.Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [System.Environment]::GetEnvironmentVariable('Path','User')
    ```
@@ -82,7 +82,7 @@ Before reviewing the work, decide whether there is any work to review. Note AGY'
 
 - **Non-zero exit** (halt and report now): a genuine failure (auth/login failure, rate-limit/quota, crash, killed by timeout). The log states the cause; common case is `ANTIGRAVITY_API_KEY` not set (interactive OAuth does not work non-interactively). There is nothing to review. Report the log excerpt, the phase it reached, and what is needed to unblock. If the log alone does not explain the stop, the full assistant transcript is in the latest `~/.gemini/antigravity-cli/conversations/<id>.db` (the id is in the log as `Print mode: conversation=<id>`).
 - **Exit 0 but no file changes** (halt and report): AGY ran but did nothing to the repo. Treat as a blocker and report it; do not silently implement the plan yourself.
-- **Exit 0 with file changes**: there is work to grade. Do NOT assume it is correct or complete, even if the log says "all phases complete, tests pass" (it may be lying). Continue to Step 3, which is exactly where you find out.
+- **Exit 0 with file changes**: there is work to grade. Do not assume it is correct or complete, even if the log says "all phases complete, tests pass" (it may be lying). Continue to Step 3, which is exactly where you find out.
 
 Also check for an `AGY_BLOCKED.md` file in the repo root. If AGY wrote one, it stopped early on purpose: read it, treat it as a blocker, and fold it into the report (still run Step 3 on whatever partial work exists so you can describe how far it got).
 

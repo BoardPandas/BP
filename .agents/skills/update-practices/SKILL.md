@@ -63,7 +63,7 @@ Run `git remote get-url origin` and compare it against the template repo URL fro
 
 ### Categorize and apply template changes
 
-Read `.agents/skills/update-practices/references/template-sync-and-report.md` in full before proceeding. It contains the exact git blob-SHA categorization commands, the `.claude/` sync whitelist, the load-bearing files outside `.claude/` that MUST still sync (`REVIEW.md`, `scripts/check-claude-wiring*.mjs`, `scripts/sync-codex*.mjs`, `scripts/sync-antigravity.mjs`, `scripts/antigravity-format.mjs`, `scripts/antigravity-hooks.test.mjs`), the NEVER-sync list, and the `template-sync-state.json` schema.
+Read `.agents/skills/update-practices/references/template-sync-and-report.md` in full before proceeding. It contains the exact git blob-SHA categorization commands, the `.claude/` sync whitelist, the load-bearing files outside `.claude/` that still have to sync (`REVIEW.md`, `scripts/check-claude-wiring*.mjs`, `scripts/sync-codex*.mjs`, `scripts/sync-antigravity.mjs`, `scripts/antigravity-format.mjs`, `scripts/antigravity-hooks.test.mjs`), the never-sync list, and the `template-sync-state.json` schema.
 
 1. Fetch the tree API URL via `curl -s "<tree-api-url>"` (never WebFetch, which can truncate or reformat files) and classify each whitelisted path by git blob SHA (`git hash-object <local-path>`) into **TEMPLATE-IGNORED** (in `template-sync-ignore.md`), **TEMPLATE-NEW**, **TEMPLATE-CURRENT**, **TEMPLATE-UPDATED** (incremental diff), or **TEMPLATE-REWRITTEN** (body substantially replaced).
 2. Apply changes per category:

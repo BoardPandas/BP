@@ -7,6 +7,11 @@ and this project does not follow Semantic Versioning: it makes no versioned rele
 
 ## [Unreleased]
 
+## [1.2.5] - 2026-12-12
+
+### Changed
+- Subagents are no longer pushed on every task: the `builder` and `tester` agent descriptions drop "Use PROACTIVELY" and say when spawning is worth it. Capitalized emphasis (NEVER, ALWAYS, MUST, Do NOT, Read ALL) is gone from the agent and skill instructions, the `/doc-sync` enforcement rules are written as plain instructions, and every rule keeps its content. The builder's comment rule now says to match the surrounding code's comment density and idiom instead of commenting only when the reason is obvious. Applies Anthropic's "Unhobbling agent harnesses" (2026-12-08), as shipped in `claude-code-bootstrap` 0.30.2; the `AGENTS.md`, `.agents/` and `.codex/` mirrors are regenerated to match. `practices/` content is untouched.
+
 ## [1.2.4] - 2026-11-25
 
 ### Changed

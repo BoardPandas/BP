@@ -2,7 +2,7 @@
 
 # BP: Best Practices Knowledge Base
 
-This repo is a machine-readable knowledge base of proven coding patterns and best practices. It is the complement to LL-G (Lessons Learned & Gotchas): where LL-G tracks what NOT to do, BP tracks what TO do.
+This repo is a machine-readable knowledge base of proven coding patterns and best practices. It is the complement to LL-G (Lessons Learned & Gotchas): where LL-G tracks what not to do, BP tracks what to do.
 
 ## How to Use This KB (RULE 3 Protocol)
 
