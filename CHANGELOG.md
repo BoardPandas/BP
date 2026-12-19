@@ -7,6 +7,9 @@ and this project does not follow Semantic Versioning: it makes no versioned rele
 
 ## [Unreleased]
 
+### Changed
+- Linux CI still starts on GitHub. Trusted runs can retry on a BoardPandas backup runner when GitHub cannot start a job or the run stays queued for ten minutes.
+
 ## [1.2.5] - 2026-12-12
 
 ### Changed
